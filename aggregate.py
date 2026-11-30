@@ -18,7 +18,6 @@ print(by_region)
 # Histogram -> Bins dictate the story
 # Scatter -> Use to spot outliers
 
-by_region.plot()
 plt.figure(figsize=(10,5))
 plt.bar(by_region["region"], by_region["revenue"], color="#fbbf24")
 plt.title('Total Revenue by Region')
@@ -30,7 +29,12 @@ plt.show()
 print(" ")
 print("--- Exercise 2: Monthly Revenue Trend ---")
 
-
+monthly = df.groupby('month')['revenue'].sum().reset_index()
+plt.plot(monthly["month"], monthly["revenue"], marker="o", linewidth=2, color="#60a5fa") # always marker='o' when using less than 20 data points
+plt.title("Monthly Revenue Trend")
+plt.savefig("charts/q2_monthly_trend.png")
+plt.show()
+# seaborn recommended for capstone, matplotlib still works though
 
 print(" ")
 print("--- Exercise 3: Order Size Distribution ---")
