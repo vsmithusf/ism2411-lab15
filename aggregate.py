@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
 print(" ")
 print("--- Exercise 1: Revenue by Region ---")
@@ -32,19 +33,39 @@ print("--- Exercise 2: Monthly Revenue Trend ---")
 monthly = df.groupby('month')['revenue'].sum().reset_index()
 plt.plot(monthly["month"], monthly["revenue"], marker="o", linewidth=2, color="#60a5fa") # always marker='o' when using less than 20 data points
 plt.title("Monthly Revenue Trend")
-plt.savefig("charts/q2_monthly_trend.png")
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.show()
 # seaborn recommended for capstone, matplotlib still works though
 
 print(" ")
 print("--- Exercise 3: Order Size Distribution ---")
+plt.figure(figsize=(8,5))
+sns.histplot(df["revenue"], bins=20, kde=True, color="#34d399")
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue ($)"); plt.ylabel("Count")
+plt.tight_layout()
+plt.savefig("charts/q3_distribution.png", dpi=150)
+plt.show()
 
-
+print(f"Median order: ${df['revenue'].median():,.2f}")
+print(f"Mean order:   ${df['revenue'].mean():,.2f}")
+# The distribution is right skewed, therefore the mean is likely larger than the median
 
 print(" ")
 print("--- Exercise 4: Your Own Business Question ---")
-
-
+# Question -> Which category drives the most revenue, and is it the same in each region?
+by_category = df.groupby(["product_category", "region"]).agg({"revenue" : "sum", "order_id" : "count"}).reset_index().sort_values(["region", "revenue"], ascending=False)
+print(by_category)
+# A bar chart was used for this question so any analyst or manager could visibly see the differences in revenue from each category in each region.
+plt.figure(figsize=(10, 5))
+sns.barplot(data=by_category, x="region", y="revenue", hue="product_category")
+plt.title('Revenue per Region by Category')
+plt.xlabel("Region"); plt.ylabel("Revenue ($)")
+plt.legend(title="Product Category")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.show()
+# Answer -> Electronics drives the most revenue, which is consistent in each region, as seen in the bar chart.
 
 print(" ")
 print("--- Exercise 5: Seaborn Version ---")
