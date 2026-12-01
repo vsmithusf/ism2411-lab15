@@ -69,13 +69,22 @@ plt.show()
 
 print(" ")
 print("--- Exercise 5: Seaborn Version ---")
-
-
+# Replacing figure 1 with a seaborn version:
+plt.figure(figsize=(10, 5))
+sns.barplot(data=by_region, x="region", y="revenue", color="#fbbf24")
+plt.title('Total Revenue by Region')
+plt.xlabel('Region'); plt.ylabel('Revenue ($)')
+plt.tight_layout
+plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.show()
 
 print(" ")
 print("--- Exercise 6: Multiple Aggregations ---")
-
-
+per_region = df.groupby("region").agg(total_revenue=('revenue', 'sum'), order_count=('order_id', 'count'))
+per_region["aov"] = per_region["total_revenue"] / per_region["order_count"]
+print(per_region)
+# Highest order count -> South, 1465 orders
+# Highest aov -> North, 453.99
 
 print(" ")
 print("--- Exercise 7: Notebook Tidy-Up ---")
